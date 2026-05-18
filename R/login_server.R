@@ -107,6 +107,7 @@ login_server <- function(
 	}
 
 	moduleServer(id, function(input, output, session) {
+		ns <- session$ns
 		# Check to see if the users_table is already in the database, if not
 		# create the table.
 		if(!users_table %in% DBI::dbListTables(db_conn)) {
@@ -214,19 +215,19 @@ login_server <- function(
 
 		output$login_ui <- renderUI({
 			args <- list(
-				div(textOutput(NS(id, 'login_message')), style = 'color:red;'),
-				textInput(NS(id, 'username'), label = username_label, value = ''),
-				passwdInput(NS(id, 'password'), label = password_label, value = '')
+				div(textOutput(ns('login_message')), style = 'color:red;'),
+				textInput(ns('username'), label = username_label, value = ''),
+				passwdInput(ns('password'), label = password_label, value = '')
 			)
 
 			if(!is.null(cookie_name)) {
 				args[[length(args) + 1]] <- checkboxInput(
-					inputId = NS(id, 'remember_me'),
+					inputId = ns('remember_me'),
 					label = 'Remember me?',
 					value = TRUE)
 			}
 
-			args[[length(args) + 1]] <- actionButton(NS(id, "Login"),
+			args[[length(args) + 1]] <- actionButton(ns("Login"),
 													 label = 'Login',
 													 value = TRUE)
 
@@ -298,35 +299,35 @@ login_server <- function(
 
 		output$new_user_ui <- renderUI({
 			args <- list(
-				div(textOutput(NS(id, 'new_user_message')), style = 'color:red;'),
+				div(textOutput(ns('new_user_message')), style = 'color:red;'),
 				shinybusy::use_busy_spinner(spin = shinybusy_spin, position = shinybusy_position)
 			)
 			if(new_user_code_verify() == '') {
-				args[[length(args) + 1]] <- textInput(inputId = NS(id, 'new_username'),
+				args[[length(args) + 1]] <- textInput(inputId = ns('new_username'),
 							  label = username_label, value = '')
-				args[[length(args) + 1]] <- passwdInput(inputId = NS(id, 'new_password1'),
+				args[[length(args) + 1]] <- passwdInput(inputId = ns('new_password1'),
 								label = password_label, value = '')
-				args[[length(args) + 1]] <- passwdInput(inputId = NS(id, 'new_password2'),
+				args[[length(args) + 1]] <- passwdInput(inputId = ns('new_password2'),
 								label = paste0('Confirm ', password_label), value = '')
 
 				if(!is.null(additional_fields)) {
 					for(i in seq_len(length(additional_fields))) {
 						args[[length(args) + 1]] <- textInput(
-							inputId = NS(id, names(additional_fields)[i]),
+							inputId = ns(names(additional_fields)[i]),
 							label = additional_fields[i])
 					}
 				}
 
-				args[[length(args) + 1]] <- actionButton(NS(id, "new_user"), create_account_label)
+				args[[length(args) + 1]] <- actionButton(ns("new_user"), create_account_label)
 			} else {
 				args[[length(args) + 1]] <- div(
-					textInput(inputId = NS(id, 'new_user_code'),
+					textInput(inputId = ns('new_user_code'),
 							  label = 'Enter the code from the email:',
 							  value = '')
 				)
-				args[[length(args) + 1]] <- actionButton(inputId = NS(id, 'send_new_user_code'),
+				args[[length(args) + 1]] <- actionButton(inputId = ns('send_new_user_code'),
 							 label = 'Resend Code')
-				args[[length(args) + 1]] <- actionButton(inputId = NS(id, 'submit_new_user_code'),
+				args[[length(args) + 1]] <- actionButton(inputId = ns('submit_new_user_code'),
 							 label = 'Submit')
 			}
 
@@ -448,10 +449,10 @@ login_server <- function(
 					shinybusy::use_busy_spinner(spin = shinybusy_spin, position = shinybusy_position),
 					div(reset_message(), style = 'color:red'),
 					div(
-						textInput(inputId = NS(id, 'forgot_password_email'),
+						textInput(inputId = ns('forgot_password_email'),
 								  label = 'Email address: ',
 								  value = '')),
-					actionButton(inputId = NS(id, 'send_reset_password_code'),
+					actionButton(inputId = ns('send_reset_password_code'),
 								 label = 'Send reset code')
 				)
 			} else if(reset_password) {
@@ -459,15 +460,15 @@ login_server <- function(
 					shinybusy::use_busy_spinner(spin = shinybusy_spin, position = shinybusy_position),
 					div(reset_message(), style = 'color:red'),
 					div(
-						passwdInput(inputId = NS(id, 'reset_password1'),
+						passwdInput(inputId = ns('reset_password1'),
 									label = 'Enter new password:',
 									value = ''),
-						passwdInput(inputId = NS(id, 'reset_password2'),
+						passwdInput(inputId = ns('reset_password2'),
 									label = 'Confirm new password:',
 									value = '')
 					),
 					# br(),
-					actionButton(inputId = NS(id, 'reset_new_password'),
+					actionButton(inputId = ns('reset_new_password'),
 								 label = 'Reset Password')
 				)
 			} else {
@@ -475,14 +476,14 @@ login_server <- function(
 					shinybusy::use_busy_spinner(spin = shinybusy_spin, position = shinybusy_position),
 					div(reset_message(), style = 'color:red'),
 					div(
-						textInput(inputId = NS(id, 'reset_password_code'),
+						textInput(inputId = ns('reset_password_code'),
 								  label = 'Enter the code from the email:',
 								  value = '')
 					),
 					# br(),
-					actionButton(inputId = NS(id, 'send_reset_password_code'),
+					actionButton(inputId = ns('send_reset_password_code'),
 								 label = 'Resend Code'),
-					actionButton(inputId = NS(id, 'submit_reset_password_code'),
+					actionButton(inputId = ns('submit_reset_password_code'),
 								 label = 'Submit')
 				)
 			}
