@@ -29,7 +29,8 @@ Imports:
     utils
 Suggests: 
     knitr,
-    rmarkdown
+    rmarkdown,
+    testthat
 Enhances: 
     RSQLite
 VignetteBuilder: 

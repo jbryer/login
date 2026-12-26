@@ -182,28 +182,33 @@ login_server <- function(
 			USER$logged_in
 		})
 
-		observeEvent(cookies::get_cookie(cookie_name = cookie_name, session = session), {
-			username <- cookies::get_cookie(cookie_name = cookie_name, session = session)
-			tryCatch({
-				if(!is.null(cookie_key)) {
-					username <- decrypt_cookie(cookie_key, username)
-				}
-			}, error = function(e) {
-				warning(paste0('Error retrieving cookie value.'))
-				cookies::remove_cookie(cookie_name = cookie_name)
-			})
-			if(!is.null(username)) {
-				user <- get_user(username)
-				if(nrow(user) > 0) {
-					USER$username <- username
-					USER$logged_in <- TRUE
-					for(i in names(additional_fields)) {
-						USER[[i]] <- user[1,i]
+		if(!is.null(cookie_name)) {
+			observeEvent(cookies::get_cookie(cookie_name = cookie_name, session = session), {
+				username <- cookies::get_cookie(cookie_name = cookie_name, session = session)
+				username <- tryCatch({
+					if(!is.null(cookie_key)) {
+						decrypt_cookie(cookie_key, username)
+					} else {
+						username
 					}
-					add_activitiy(username, 'login_cookie')
+				}, error = function(e) {
+					warning(paste0('Error retrieving cookie value.'))
+					cookies::remove_cookie(cookie_name = cookie_name, session = session)
+					NULL
+				})
+				if(!is.null(username)) {
+					user <- get_user(username)
+					if(nrow(user) > 0) {
+						USER$username <- username
+						USER$logged_in <- TRUE
+						for(i in names(additional_fields)) {
+							USER[[i]] <- user[1,i]
+						}
+						add_activitiy(username, 'login_cookie')
+					}
 				}
-			}
-		}, once = TRUE)
+			}, once = TRUE)
+		}
 
 		##### User Login #######################################################
 		login_message <- reactiveVal('')
