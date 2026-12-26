@@ -33,18 +33,20 @@ logout_button <- function(id,
 	# 	)
 	# )
 
+	btn <- htmltools::attachDependencies(
+		x = actionButton(NS(id, 'logout'),
+						 label = label,
+						 icon = icon,
+						 style = style),
+		value = use_login(),
+		append = TRUE
+	)
 	if(check_login) {
 		is_logged_in(
 			id = id,
-			actionButton(NS(id, 'logout'),
-						 label = label,
-						 icon = icon,
-						 style = style)
+			btn
 		)
 	} else {
-		actionButton(NS(id, 'logout'),
-					 label = label,
-					 icon = icon,
-					 style = style)
+		btn
 	}
 }

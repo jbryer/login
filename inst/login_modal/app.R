@@ -46,13 +46,13 @@ server <- function(input, output, session) {
         ),
         additional_fields = c('first_name' = 'First Name',
                               'last_name' = 'Last Name'),
-        cookie_name = NULL, # TODO: Cookies currently don't work with modal dialogs
+        cookie_password = 'mysupersecretcookiekey', # You should definitely change this!
         salt = 'login_demo'
     )
 
     output$login_button <- renderUI({
         if(USER$logged_in) {
-            logout_button(APP_ID, style = "position: absolute; right: 20px; top: 10px")
+            logout_button(APP_ID, check_login = FALSE, style = "position: absolute; right: 20px; top: 10px")
         } else {
             shiny::actionButton(inputId = 'login_button',
                                 label = 'Login',

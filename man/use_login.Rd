@@ -7,9 +7,10 @@
 use_login()
 }
 \value{
-a \code{\link[htmltools:htmlDependency]{htmltools::htmlDependency()}} object defining the JavaScript and CSS files.
+a list of \code{\link[htmltools:htmlDependency]{htmltools::htmlDependency()}} objects defining the
+JavaScript and CSS files.
 }
 \description{
 This ensures the JavaScript and CSS dependencies are available to the
-client. Files are located in \verb{assets/} folder when installed..
+client. Files are located in \verb{assets/} folder when installed.
 }
